@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Gothic Valentine 🖤💜</title>
+    
+    <!-- Google Fonts - Cinzel for dramatic gothic headings, Montserrat for body text -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@700;900&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Additional styles for intro page */
+        .intro-container {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 90%;
+            padding: 30px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .intro-title {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #e8e8e8;
+            text-shadow: 
+                0 0 30px #800080,
+                0 0 50px #9b30ff,
+                0 0 70px #a020f0;
+            margin-bottom: 40px;
+            animation: pulseGlow 4s infinite ease-in-out;
+        }
+
+        .enter-btn {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            padding: 18px 50px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            background: linear-gradient(135deg, #800080 0%, #9b30ff 50%, #c71585 100%);
+            color: #ffffff;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .enter-btn:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 
+                0 15px 40px rgba(128, 0, 128, 0.6),
+                0 0 50px rgba(155, 48, 255, 0.8);
+        }
+
+        @media (max-width: 480px) {
+            .intro-title {
+                font-size: 2rem;
+            }
+            .enter-btn {
+                font-size: 1.2rem;
+                padding: 15px 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ============================================
+         FLOATING OVERLAY TEXT - Dark romantic phrases
+    ============================================ -->
+    <div class="overlay-text-container">
+        <div class="floating-phrase">In the velvet abyss of my soul, chain your heart to mine forever...</div>
+        <div class="floating-phrase">Will you bleed into my darkness and become my cursed Valentine?</div>
+        <div class="floating-phrase">Surrender your light to the shadows, be mine in eternal night or watch me unravel...</div>
+        <div class="floating-phrase">Our veins entwined in midnight, say yes or let the void claim us both...</div>
+        <div class="floating-phrase">Drain me with your yes, my love, or leave me to rot in this endless gloom...</div>
+        <div class="floating-phrase">Bind your soul to my torment, will you be my valentine in the grave of passion?</div>
+    </div>
+
+    <!-- ============================================
+         INTRO CONTENT
+    ============================================ -->
+    <div class="intro-container">
+        <h1 class="intro-title">
+            my reyrey...<br>
+            Enter the darkness 🖤💜
+        </h1>
+        
+        <a href="question.html" class="enter-btn">
+            Enter →
+        </a>
+    </div>
+
+    <!-- ============================================
+         AMBIENT AUDIO PLAYER
+    ============================================ -->
+    <button class="sound-toggle" id="soundToggle">Play ambient darkness ♡</button>
+
+    <!-- External JavaScript -->
+    <script>
+        // ========================================
+        // Audio element for ambient background sound
+        // 'Nothing's Gonna Hurt You Baby' by Cigarettes After Sex
+        // ========================================
+        const soundToggle = document.getElementById('soundToggle');
+        const audio = new Audio("Nothing's Gonna Hurt You Baby - Cigarettes After Sex [QI8VrXkffcg].mp3");
+        audio.loop = true;
+        audio.volume = 0.3;
+        let soundEnabled = false;
+
+        // Check if audio was playing from previous page
+        window.addEventListener('load', () => {
+            const wasPlaying = localStorage.getItem('audioPlaying') === 'true';
+            const savedTime = parseFloat(localStorage.getItem('audioTime') || 56);
+            
+            if (wasPlaying) {
+                audio.currentTime = savedTime;
+                audio.play();
+                soundEnabled = true;
+                soundToggle.textContent = 'Silence the void ♡';
+                soundToggle.style.background = 'rgba(128, 0, 128, 0.6)';
+                soundToggle.style.boxShadow = '0 0 25px rgba(155, 48, 255, 0.8)';
+            }
+        });
+
+        // Save audio state periodically
+        setInterval(() => {
+            if (soundEnabled && !audio.paused) {
+                localStorage.setItem('audioTime', audio.currentTime.toString());
+            }
+        }, 1000);
+
+        // Sound toggle functionality
+        soundToggle.addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            if (soundEnabled) {
+                if (audio.currentTime === 0) {
+                    audio.currentTime = 56; // Start at 0:56
+                }
+                audio.play();
+                localStorage.setItem('audioPlaying', 'true');
+                soundToggle.textContent = 'Silence the void ♡';
+                soundToggle.style.background = 'rgba(128, 0, 128, 0.6)';
+                soundToggle.style.boxShadow = '0 0 25px rgba(155, 48, 255, 0.8)';
+            } else {
+                audio.pause();
+                localStorage.setItem('audioPlaying', 'false');
+                soundToggle.textContent = 'Play ambient darkness ♡';
+                soundToggle.style.background = 'rgba(128, 0, 128, 0.3)';
+                soundToggle.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
